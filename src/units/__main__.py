@@ -1,0 +1,129 @@
+'''
+Run the units package as a script to demonstrate its API.
+'''
+# import os
+# import sys
+
+from units import Quantity, NamedUnit, unit, quantity, convert # pylint: disable=wrong-import-position
+
+# if not __package__:
+#     # Make CLI runnable from source tree with
+#     #    python src/package
+#     package_source_path = os.path.dirname(os.path.dirname(__file__))
+#     sys.path.insert(0, package_source_path)
+
+if __name__ == "__main__":
+    print("🎯 Units Package API Examples")
+    print("=" * 50)
+
+    # 1. Creating Units
+    print("\n1️⃣ Creating Units")
+    print("-" * 20)
+
+    # Method 1: From string abbreviations
+    speed_unit = unit('m/s')
+    area_unit = unit('m*m')
+    acceleration_unit = unit('m/s*s')
+    print(f"Speed unit from string: {speed_unit.unit_string}")
+    print(f"Area unit from string: {area_unit.unit_string}")
+    print(f"Acceleration unit: {acceleration_unit.unit_string}")
+
+    # Method 2: From NamedUnit enum
+    length_unit = unit(NamedUnit.METER)
+    time_unit = unit(NamedUnit.SECONDS)
+    print(f"Length unit from NamedUnit: {length_unit.unit_string}")
+    print(f"Time unit from NamedUnit: {time_unit.unit_string}")
+
+    # 2. Creating Quantities
+    print("\n2️⃣ Creating Quantities")
+    print("-" * 20)
+
+    # Method 1: Using quantity() factory function
+    distance = quantity(100, NamedUnit.METER)
+    time_elapsed = quantity(10, 's')
+
+    print(f"Distance: {distance}")
+    print(f"Time: {time_elapsed}")
+
+    # Method 2: Direct Quantity constructor
+    force = Quantity(500, unit('kg*m/s*s'))
+    print(f"Force: {force}")
+
+    # Method 3: Using custom units for mass (since KILOGRAM isn't in NamedUnit)
+    mass = quantity(70, 'kg')
+    print(f"Mass: {mass}")
+
+    # 3. Unit Arithmetic
+    print("\n3️⃣ Unit Arithmetic")
+    print("-" * 20)
+
+    # Calculate speed from distance/time
+    speed = distance / time_elapsed
+    print(f"Speed = Distance / Time = {speed}")
+
+    # Calculate kinetic energy: KE = 0.5 * m * v²
+    velocity = quantity(10, 'm/s')
+    half = quantity(0.5, '')  # dimensionless constant
+    kinetic_energy = half * mass * (velocity ** 2)
+    print(f"Kinetic Energy = 0.5 * {mass} * ({velocity})² = {kinetic_energy}")
+
+    # 4. Unit Conversions
+    print("\n4️⃣ Unit Conversions")
+    print("-" * 20)
+
+    # Method 1: Using convert() function
+    meters_value = 5.0 # pylint: disable=invalid-name
+    feet_value = convert(meters_value, NamedUnit.METER, NamedUnit.FOOT)
+    print(f"{meters_value} meters = {feet_value:.2f} feet")
+
+    # Convert with strings
+    miles_value = convert(1, 'km', 'mi')
+    print(f"1 kilometer = {miles_value:.4f} miles")
+
+    # Method 2: Using Quantity.convert()
+    distance_m = quantity(100, NamedUnit.METER)
+    distance_ft = distance_m.convert(NamedUnit.FOOT)
+    print(f"{distance_m} = {distance_ft}")
+
+    # 5. Working with Different Unit Types
+    print("\n5️⃣ Working with Different Unit Types")
+    print("-" * 20)
+
+    # Time conversions
+    hours = convert(120, NamedUnit.MINUTES, NamedUnit.HOURS)
+    print(f"120 minutes = {hours} hours")
+
+    # Area conversions
+    area_sqft = convert(1, NamedUnit.SQUARE_METER, NamedUnit.SQUARE_FOOT)
+    print(f"1 square meter = {area_sqft:.2f} square feet")
+
+    # Volume conversions
+    liters = convert(1, NamedUnit.CUBIC_METER, NamedUnit.LITER)
+    print(f"1 cubic meter = {liters} liters")
+
+    # 6. Available Named Units
+    print("\n6️⃣ Available Named Units")
+    print("-" * 20)
+
+    print("Time units:", [u for u in NamedUnit if u.unit_type == "TIME"])
+    print("Length units:", [u for u in NamedUnit if u.unit_type == "LENGTH"][:5], "...")
+    print("Area units:", [u for u in NamedUnit if u.unit_type == "AREA"][:5], "...")
+    print("Volume units:", [u for u in NamedUnit if u.unit_type == "VOLUME"][:5], "...")
+
+    # 7. Error Handling Examples
+    print("\n7️⃣ Error Handling")
+    print("-" * 20)
+
+    try:
+        # This will fail - can't add different units
+        _ = distance + time_elapsed  # This will raise ValueError
+    except ValueError as e:
+        print(f"❌ Adding incompatible units: {e}")
+
+    try:
+        # This will fail - invalid unit conversion
+        _ = convert(5, NamedUnit.METER, NamedUnit.SECONDS)  # This will raise ValueError
+    except ValueError as e:
+        print(f"❌ Invalid conversion: {e}")
+
+    print("\n✅ API Examples Complete!")
