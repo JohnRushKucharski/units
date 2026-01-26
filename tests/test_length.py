@@ -3,12 +3,7 @@
 Conversions between SI and imperial units based on conversions defined in: 
     www.isa.org Unit Conversion Tables.
 """
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
-# pylint: disable=wrong-import-position
-# mypy: ignore-errors
-import pytest  # noqa: F401  # type: ignore  # pylint: disable=import-error,unused-import # mypy: ignore-missing-imports
+import pytest
 from units.length import convert
 from units.named_unit import NamedUnit
 

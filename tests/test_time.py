@@ -1,10 +1,5 @@
 """Unit tests for time.py module."""
-import sys
-from pathlib import Path
-import pytest  # noqa: F401  # type: ignore  # pylint: disable=import-error
-# mypy: ignore-errors
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
-# pylint: disable=wrong-import-position
+import pytest
 from units.time import convert
 from units.named_unit import NamedUnit
 

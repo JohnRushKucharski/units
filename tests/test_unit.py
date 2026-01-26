@@ -1,9 +1,5 @@
 """Unit tests for unit.py module."""
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
-# pylint: disable=wrong-import-position
-import pytest  # noqa: F401  # type: ignore  # pylint: disable=import-error,unused-import  # mypy: ignore-missing-imports
+import pytest
 from units.unit import (Unit, factory, unit_from_named_unit, parse_units,
                         cancel_units, validate_part, same_unit_parts)
 from units.named_unit import NamedUnit

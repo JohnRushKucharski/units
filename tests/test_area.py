@@ -1,10 +1,5 @@
 """Unit tests for area.py module."""
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
-# pylint: disable=wrong-import-position
-# mypy: ignore-errors
-import pytest  # noqa: F401  # type: ignore  # pylint: disable=import-error,unused-import  # mypy: ignore-missing-imports
+import pytest
 from units.area import convert
 from units.named_unit import NamedUnit
 

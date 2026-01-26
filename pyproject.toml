@@ -1,7 +1,9 @@
 # cSpell:ignoreRegExp /.*/
 [project]
 authors = [{name = "JohnRushKucharski", email = "johnkucharski@gmail.com"}]
-dependencies = []
+dependencies = [
+    "multipledispatch>=0.6.0,<0.7",
+]
 name = "units"
 requires-python = ">= 3.13"
 version = "0.1.0"

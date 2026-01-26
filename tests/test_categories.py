@@ -1,8 +1,4 @@
 """Unit tests for categories.py module."""
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
-# pylint: disable=wrong-import-position
 from units.categories import TIME_UNITS, UNIT_CATEGORIES, CONVERSION_FUNCTIONS
 from units.named_unit import NamedUnit
 

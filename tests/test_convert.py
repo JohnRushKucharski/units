@@ -6,12 +6,7 @@ Tests:
 - Invalid unit string handling
 - NotImplementedError for unknown unit type
 """
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
-# pylint: disable=wrong-import-position
-import pytest  # noqa: F401  # type: ignore  # pylint: disable=import-error,unused-import  # mypy: ignore-missing-imports # type: ignore[misc]
-# mypy: ignore-errors
+import pytest
 from units.convert import convert
 from units.named_unit import NamedUnit
 

@@ -17,7 +17,6 @@ UNIT_TO_CUBIC_METERS = {
     NamedUnit.ACRE_FOOT: 1233.48183754752,  # 1 acre-foot = 1233.48... m³
 }
 
-
 def convert(value: float, from_unit: NamedUnit, to_unit: NamedUnit) -> float:
     '''Convert volume units.'''
     if from_unit not in UNIT_TO_CUBIC_METERS:
