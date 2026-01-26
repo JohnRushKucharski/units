@@ -42,10 +42,14 @@ class NamedUnit(StrEnum):
     @property
     def unit_type(self) -> str:
         '''Return the type of the unit as a string.'''
-        # Only TIME units for now
-        if self in {NamedUnit.SECONDS, NamedUnit.MINUTES, NamedUnit.HOURS, NamedUnit.DAYS}:
+        # Time units
+        if self in {
+            NamedUnit.SECONDS,
+            NamedUnit.MINUTES,
+            NamedUnit.HOURS,
+            NamedUnit.DAYS}:
             return "TIME"
-    # Length units
+        # Length units
         if self in {
             NamedUnit.MILLIMETER,
             NamedUnit.CENTIMETER,

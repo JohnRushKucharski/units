@@ -1,6 +1,4 @@
 # cSpell:ignoreRegExp /.*/
-# pixi environments
-.pixi
 *.egg-info
 
 # Byte-compiled / optimized / DLL files
@@ -149,8 +147,6 @@ venv.bak/
 .mypy_cache/
 .dmypy.json
 dmypy.json
-mypy.ini
-py.typed
 
 # Pyre type checker
 .pyre/
@@ -225,9 +221,3 @@ Backup[ ]of[ ]*.numbers/
 
 # Built Visual Studio Code Extensions
 *.vsix
-
-# pylint
-.pylintrc
-
-# pyright
-pyrightconfig.json

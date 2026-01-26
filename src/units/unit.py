@@ -67,14 +67,6 @@ def same_unit_parts(part1: list[str], part2: list[str]) -> bool:
     '''Check if two unit parts (i.e. numerator or denominator) are the same.'''
     return sorted(part1) == sorted(part2)
 
-# def process_abbreviation(abbreviation: str) -> tuple[list[str], list[str]]:
-#     '''Process a unit abbreviation into sorted numerator and denominator lists.'''
-#     _num, _den = parse_units(abbreviation)
-#     for part in [_num, _den]:
-#         Unit.validate_part(part)
-#     num, den = cancel_units(_num, _den)
-#     return (sorted(num), sorted(den))
-
 class Unit:
     '''A unit, with numerator and denominator.'''
     # numerator: list[str] = field(default_factory=list)
@@ -100,23 +92,6 @@ class Unit:
                 self._named_unit = named_unit
                 return named_unit
         return None
-
-    # def __post_init__(self):
-    #     '''Cancel units in the numerator and denominator.'''
-    #     for part in [self.numerator, self.denominator]:
-    #         self.validate_part(part)
-    #     self.numerator, self.denominator = cancel_units(self.numerator, self.denominator)
-    #     abbreviation = self.unit_string
-    #     self.named_unit = named_unit_from_abbreviation(abbreviation)
-
-    # @staticmethod
-    # def validate_part(part: list[str]) -> None:
-    #     '''Validate a unit part.'''
-    #     for unit in part:
-    #         if '*' in unit or '/' in unit:
-    #             raise ValueError(f'''Invalid units: {part}.
-    #                              Unit numerator or denominator cannot contain:
-    #                              multiplication (*) or division (/) operators.''')
 
     @property
     def unit_string(self) -> str:

@@ -1,7 +1,7 @@
 '''Value with units.'''
-from dataclasses import dataclass #, field
+from dataclasses import dataclass
 
-from units.unit import Unit, factory #, new_unit_from_named_unit
+from units.unit import Unit, factory
 from units.named_unit import NamedUnit
 from units.categories import CONVERSION_FUNCTIONS
 
