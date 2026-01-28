@@ -5,7 +5,7 @@ A simple, intuitive Python package for working with physical units, quantities, 
 ## 🚀 Quick Start
 
 ```python
-from units import unit, quantity, convert, NamedUnit
+from units import unit, quantity, convert, NamedUnit, Quantity
 
 # Create units
 speed_unit = unit('m/s')
@@ -17,7 +17,11 @@ time = quantity(10, 's')
 
 # Perform calculations
 speed = distance / time
-print(f"Speed: {speed}")
+print(f"Speed: {speed.value} {speed.unit.unit_string}")
+
+# Use value_base for custom scaling (e.g., thousands, millions)
+population = Quantity(250, unit('people'), value_base=1000)  # 250k people
+print(f"{population.normal_value} people")  # 250000.0 people
 
 # Convert between units
 feet = convert(5, NamedUnit.METER, NamedUnit.FOOT)
@@ -54,6 +58,13 @@ force = quantity(500, 'kg*m/s*s')
 # Quantities support arithmetic operations
 speed = distance / time
 kinetic_energy = quantity(0.5, '') * mass * speed ** 2
+
+# Reverse arithmetic operations work too
+result = 5 + distance  # Add scalar to quantity
+result = 100 / time    # Divide scalar by quantity
+
+# Power operations support negative integers
+frequency = time ** -1  # 1/s (Hertz)
 ```
 
 ### Unit Conversions
@@ -89,6 +100,26 @@ This list will be expanded over time.
 ### 📐³ Volume Units
 - `CUBIC_METER` (m*m*m), `LITER` (L), `GALLON` (gal), `ACRE_FOOT` (ac*ft), etc.
 
+### Custom Base Values (value_base)
+
+Express quantities in custom base values like thousands, millions, etc. This is useful for financial data, population statistics, and other large-scale measurements.
+
+```python
+from units import Quantity, unit
+
+# Express population in thousands
+population = Quantity(250, unit('people'), value_base=1000)  # 250k people
+print(f"Population: {population.value}k = {population.normal_value} people")
+
+# Express revenue in millions
+revenue = Quantity(5.2, unit('USD'), value_base=1_000_000)  # 5.2M USD
+print(f"Revenue: ${revenue.value}M = ${revenue.normal_value:,.0f}")
+
+# Arithmetic operations preserve value_base when units don't change
+new_pop = population + Quantity(50, unit('people'), value_base=1000)  # +50k
+print(f"New population: {new_pop.value}k people")  # 300k people
+```
+
 ## 🔧 API Reference
 
 ### Factory Functions
@@ -114,15 +145,21 @@ Convert a value between compatible units.
 
 - **`Unit`**: Represents a unit (e.g., meters, kg*m/s²)
 - **`Quantity`**: A value with units that supports arithmetic operations
+  - Supports `value_base` parameter for custom base values (thousands, millions, etc.)
+  - Preserves `value_base` when units don't change (addition, subtraction, scalar operations)
 - **`NamedUnit`**: Enumeration of all supported named units
 
 ## ✨ Key Features
 
 - **Simple API**: Intuitive factory functions and clear naming
 - **Unit Arithmetic**: Add, subtract, multiply, divide quantities
+  - Reverse operations: `5 + quantity`, `100 / quantity`
+  - Power operations with negative integers: `quantity ** -1`
+  - Units cancel properly: `km / km` → dimensionless
 - **Easy Conversions**: Convert between compatible units
+- **Custom Scaling**: Use `value_base` for thousands, millions, etc.
 - **Error Handling**: Clear error messages for invalid operations
-- **Input**: Accepts strings, NamedUnit enums, or Unit objects
+- **Flexible Input**: Accepts strings, NamedUnit enums, or Unit objects
 
 ## ⚠️ Error Handling
 
@@ -133,13 +170,13 @@ The package provides clear error messages for common mistakes:
 try:
     result = quantity(5, 'm') + quantity(10, 's')
 except ValueError as e:
-    print(e)  # "Cannot add quantities with different units: m and s"
+    print(e)  # "Cannot add quantities with incompatible units: m and s."
 
-# ❌ Invalid conversions  
+# ❌ Invalid conversions
 try:
     result = convert(5, NamedUnit.METER, NamedUnit.SECONDS)
 except ValueError as e:
-    print(e)  # "to_unit s is not a valid length unit"
+    print(e)  # "Incompatible unit categories: Category.LENGTH to Category.TIME."
 ```
 
 ## 🎮 Try It Out

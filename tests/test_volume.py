@@ -3,32 +3,26 @@ import pytest
 from units.volume import convert
 from units.named_unit import NamedUnit
 
-
 def test_convert_identity():
     """Identity conversion for volume units."""
     assert convert(10, NamedUnit.CUBIC_METER, NamedUnit.CUBIC_METER) == 10
-
 
 def test_cubic_meters_to_liters():
     """Convert cubic meters to liters (1 m³ = 1000 L)."""
     assert convert(1, NamedUnit.CUBIC_METER, NamedUnit.LITER) == 1000
 
-
 def test_liters_to_cubic_meters():
     """Convert liters to cubic meters (1000 L = 1 m³)."""
     assert convert(1000, NamedUnit.LITER, NamedUnit.CUBIC_METER) == 1
-
 
 def test_gallons_to_liters():
     """Convert US gallons to liters (1 gal ≈ 3.785 L)."""
     assert pytest.approx(convert(1, NamedUnit.GALLON, NamedUnit.LITER), rel=1e-6) == 3.785411784
 
-
 def test_acre_foot_to_cubic_meters():
     """Convert acre-feet to cubic meters (1 AF ≈ 1233.48 m³)."""
     result = convert(1, NamedUnit.ACRE_FOOT, NamedUnit.CUBIC_METER)
     assert pytest.approx(result, rel=1e-6) == 1233.48183754752
-
 
 def test_cubic_inches_to_cubic_centimeters():
     """Test conversion from cubic inches to cubic centimeters."""

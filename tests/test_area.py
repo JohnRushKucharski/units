@@ -21,7 +21,6 @@ def test_square_inch_to_square_centimeter_and_back():
     assert pytest.approx(convert(6.4516, NamedUnit.SQUARE_CENTIMETER,
                                  NamedUnit.SQUARE_INCH), rel=1e-12) == 1
 
-
 def test_acres_to_square_meters():
     """Test conversion from acres to square meters."""
     result = convert(1, NamedUnit.ACRE, NamedUnit.SQUARE_METER)

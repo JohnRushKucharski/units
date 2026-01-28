@@ -5,11 +5,11 @@ Run the units package as a script to demonstrate its API.
 from units import Quantity, NamedUnit, unit, quantity, convert # pylint: disable=wrong-import-position
 
 if __name__ == "__main__":
-    print("🎯 Units Package API Examples")
+    print("Units Package API Examples")
     print("=" * 50)
 
     # 1. Creating Units
-    print("\n1️⃣ Creating Units")
+    print("\n1. Creating Units")
     print("-" * 20)
 
     # Method 1: From string abbreviations
@@ -27,7 +27,7 @@ if __name__ == "__main__":
     print(f"Time unit from NamedUnit: {time_unit.unit_string}")
 
     # 2. Creating Quantities
-    print("\n2️⃣ Creating Quantities")
+    print("\n2. Creating Quantities")
     print("-" * 20)
 
     # Method 1: Using quantity() factory function
@@ -46,7 +46,7 @@ if __name__ == "__main__":
     print(f"Mass: {mass}")
 
     # 3. Unit Arithmetic
-    print("\n3️⃣ Unit Arithmetic")
+    print("\n3. Unit Arithmetic")
     print("-" * 20)
 
     # Calculate speed from distance/time
@@ -60,7 +60,7 @@ if __name__ == "__main__":
     print(f"Kinetic Energy = 0.5 * {mass} * ({velocity})² = {kinetic_energy}")
 
     # 4. Unit Conversions
-    print("\n4️⃣ Unit Conversions")
+    print("\n4. Unit Conversions")
     print("-" * 20)
 
     # Method 1: Using convert() function
@@ -78,7 +78,7 @@ if __name__ == "__main__":
     print(f"{distance_m} = {distance_ft}")
 
     # 5. Working with Different Unit Types
-    print("\n5️⃣ Working with Different Unit Types")
+    print("\n5. Working with Different Unit Types")
     print("-" * 20)
 
     # Time conversions
@@ -93,29 +93,45 @@ if __name__ == "__main__":
     liters = convert(1, NamedUnit.CUBIC_METER, NamedUnit.LITER)
     print(f"1 cubic meter = {liters} liters")
 
-    # 6. Available Named Units
-    print("\n6️⃣ Available Named Units")
+    # 6. Custom Base Values (value_base)
+    print("\n6. Custom Base Values (value_base)")
     print("-" * 20)
 
-    print("Time units:", [u for u in NamedUnit if u.unit_type == "TIME"])
-    print("Length units:", [u for u in NamedUnit if u.unit_type == "LENGTH"][:5], "...")
-    print("Area units:", [u for u in NamedUnit if u.unit_type == "AREA"][:5], "...")
-    print("Volume units:", [u for u in NamedUnit if u.unit_type == "VOLUME"][:5], "...")
+    # Express large values in thousands, millions, etc.
+    population = Quantity(250, unit('people'), value_base=1000)  # 250k people
+    print(f"Population: {population.value} (in thousands) = {population.normal_value} people")
+    
+    revenue = Quantity(5.2, unit('USD'), value_base=1_000_000)  # 5.2M USD
+    print(f"Revenue: ${revenue.value}M = ${revenue.normal_value:,.0f}")
+    
+    # Arithmetic preserves value_base when units don't change
+    new_population = population + Quantity(50, unit('people'), value_base=1000)  # +50k
+    print(f"New population: {new_population.value}k people")
 
-    # 7. Error Handling Examples
-    print("\n7️⃣ Error Handling")
+    # 7. Available Named Units
+    print("\n7. Available Named Units")
+    print("-" * 20)
+
+    from units.named_unit import Category
+    print("Time units:", [u for u in NamedUnit if u.category == Category.TIME])
+    print("Length units:", [u for u in NamedUnit if u.category == Category.LENGTH][:5], "...")
+    print("Area units:", [u for u in NamedUnit if u.category == Category.AREA][:5], "...")
+    print("Volume units:", [u for u in NamedUnit if u.category == Category.VOLUME][:5], "...")
+
+    # 8. Error Handling Examples
+    print("\n8. Error Handling")
     print("-" * 20)
 
     try:
         # This will fail - can't add different units
         _ = distance + time_elapsed  # This will raise ValueError
     except ValueError as e:
-        print(f"❌ Adding incompatible units: {e}")
+        print(f"[X] Adding incompatible units: {e}")
 
     try:
         # This will fail - invalid unit conversion
         _ = convert(5, NamedUnit.METER, NamedUnit.SECONDS)  # This will raise ValueError
     except ValueError as e:
-        print(f"❌ Invalid conversion: {e}")
+        print(f"[X] Invalid conversion: {e}")
 
-    print("\n✅ API Examples Complete!")
+    print("\n[OK] API Examples Complete!")
