@@ -85,6 +85,62 @@ class Quantity:
         '''
         return self.unit == other.unit and self.value_base == other.value_base
 
+    def __lt__(self, other: object) -> bool:
+        '''
+        Check if this quantity is less than another quantity, or value. 
+        Compares quantities in base units. Other values are compared to self.value.
+        
+        Args:
+            other (Quantity|object): The other quantity or value to compare to.
+        
+        Returns: (bool) True if this quantity is less than the other, False otherwise.
+        '''
+        if isinstance(other, Quantity):
+            a = self.base_quantity
+            b = other.base_quantity
+            return (a.value < b.value and a.unit == b.unit)
+        return self.value < other
+    
+    def __ge__(self, other: object) -> bool:
+        '''
+        Check if this quantity is greater than or equal to another quantity, or value. 
+        Compares quantities in base units. Other values are compared to self.value.
+        
+        Args:
+            other (Quantity|object): The other quantity or value to compare to.
+        
+        Returns: (bool) True if this quantity is greater than or equal to the other, False otherwise.
+        '''
+        return not self.__lt__(other) 
+    
+    def __gt__(self, other: object) -> bool:
+        '''
+        Check if this quantity is greater than another quantity, or value. 
+        Compares quantities in base units. Other values are compared to self.value.
+        
+        Args:
+            other (Quantity|object): The other quantity or value to compare to.
+            
+        Returns: (bool) True if this quantity is greater than the other, False otherwise.
+        '''
+        if isinstance(other, Quantity):
+            a = self.base_quantity
+            b = other.base_quantity
+            return (a.value > b.value and a.unit == b.unit)
+        return self.value > other
+    
+    def __le__(self, other: object) -> bool:
+        '''
+        Check if this quantity is less than or equal to another quantity, or value. 
+        Compares quantities in base units. Other values are compared to self.value.
+        
+        Args:
+            other (Quantity|object): The other quantity or value to compare to.
+            
+        Returns: (bool) True if this quantity is less than or equal to the other, False otherwise.
+        '''
+        return not self.__gt__(other)
+
     def __add__(self, other: object) -> 'Quantity':
         '''
         Add two quantities.

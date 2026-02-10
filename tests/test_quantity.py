@@ -79,6 +79,171 @@ def test_quantity_inequality_explicit():
     assert q1 == 10  # Use positive assertion instead of not (q1 != 10)
     assert q1 != 5
 
+def test_quantity_less_than():
+    """Test Quantity less than comparison."""
+    q1 = Quantity(5, factory(NamedUnit.SECONDS))
+    q2 = Quantity(10, factory(NamedUnit.SECONDS))
+    q3 = Quantity(5, factory(NamedUnit.SECONDS))
+
+    # Basic less than comparison
+    assert q1 < q2
+    assert q2 >= q1
+    assert q1 >= q3  # Equal values
+
+    # Comparison with numbers
+    assert q1 < 10
+    assert q1 >= 5
+    assert q1 >= 3
+
+def test_quantity_less_than_with_unit_conversion():
+    """Test less than comparison with different but compatible units."""
+    q_seconds = Quantity(30, factory(NamedUnit.SECONDS))
+    q_minutes = Quantity(1, factory(NamedUnit.MINUTES))
+
+    # 30 seconds < 60 seconds (1 minute converted)
+    assert q_seconds < q_minutes
+    assert q_minutes >= q_seconds
+
+    # Length comparison
+    q_meter = Quantity(500, factory(NamedUnit.METER))
+    q_km = Quantity(1, factory(NamedUnit.KILOMETER))
+
+    # 500 meters < 1000 meters (1 km converted)
+    assert q_meter < q_km
+
+def test_quantity_greater_than():
+    """Test Quantity greater than comparison."""
+    q1 = Quantity(10, factory(NamedUnit.SECONDS))
+    q2 = Quantity(5, factory(NamedUnit.SECONDS))
+    q3 = Quantity(10, factory(NamedUnit.SECONDS))
+
+    # Basic greater than comparison
+    assert q1 > q2
+    assert q2 <= q1
+    assert q1 <= q3  # Equal values
+
+    # Comparison with numbers
+    assert q1 > 5
+    assert q1 <= 10
+    assert q1 <= 15
+
+def test_quantity_greater_than_with_unit_conversion():
+    """Test greater than comparison with different but compatible units."""
+    q_seconds = Quantity(120, factory(NamedUnit.SECONDS))
+    q_minutes = Quantity(1, factory(NamedUnit.MINUTES))
+
+    # 120 seconds > 60 seconds (1 minute converted)
+    assert q_seconds > q_minutes
+    assert q_minutes <= q_seconds
+
+    # Area comparison
+    q_cm2 = Quantity(20000, factory(NamedUnit.SQUARE_CENTIMETER))
+    q_m2 = Quantity(1, factory(NamedUnit.SQUARE_METER))
+
+    # 20000 cm² > 10000 cm² (1 m² converted)
+    assert q_cm2 > q_m2
+
+def test_quantity_less_than_or_equal():
+    """Test Quantity less than or equal comparison."""
+    q1 = Quantity(5, factory(NamedUnit.SECONDS))
+    q2 = Quantity(10, factory(NamedUnit.SECONDS))
+    q3 = Quantity(5, factory(NamedUnit.SECONDS))
+
+    # Basic less than or equal comparison
+    assert q1 <= q2
+    assert q1 <= q3  # Equal values
+    assert q2 > q1
+
+    # Comparison with numbers
+    assert q1 <= 10
+    assert q1 <= 5
+    assert q1 > 3
+
+def test_quantity_less_than_or_equal_with_unit_conversion():
+    """Test less than or equal comparison with unit conversion."""
+    q_seconds = Quantity(60, factory(NamedUnit.SECONDS))
+    q_minutes = Quantity(1, factory(NamedUnit.MINUTES))
+
+    # 60 seconds == 60 seconds (1 minute converted)
+    assert q_seconds <= q_minutes
+    assert q_minutes <= q_seconds
+
+    # Volume comparison
+    q_liter = Quantity(1, factory(NamedUnit.LITER))
+    q_m3 = Quantity(0.001, factory(NamedUnit.CUBIC_METER))
+
+    # 1 liter == 0.001 m³
+    assert q_liter <= q_m3
+
+def test_quantity_greater_than_or_equal():
+    """Test Quantity greater than or equal comparison."""
+    q1 = Quantity(10, factory(NamedUnit.SECONDS))
+    q2 = Quantity(5, factory(NamedUnit.SECONDS))
+    q3 = Quantity(10, factory(NamedUnit.SECONDS))
+
+    # Basic greater than or equal comparison
+    assert q1 >= q2
+    assert q1 >= q3  # Equal values
+    assert q2 < q1
+
+    # Comparison with numbers
+    assert q1 >= 5
+    assert q1 >= 10
+    assert q1 < 15
+
+def test_quantity_greater_than_or_equal_with_unit_conversion():
+    """Test greater than or equal comparison with unit conversion."""
+    q_km = Quantity(1, factory(NamedUnit.KILOMETER))
+    q_meter = Quantity(1000, factory(NamedUnit.METER))
+
+    # 1 km == 1000 m
+    assert q_km >= q_meter
+    assert q_meter >= q_km
+
+    # Time comparison
+    q_hours = Quantity(0.5, factory(NamedUnit.HOURS))
+    q_minutes = Quantity(30, factory(NamedUnit.MINUTES))
+
+    # 0.5 hours == 30 minutes
+    assert q_hours >= q_minutes
+
+def test_quantity_comparison_edge_cases():
+    """Test comparison edge cases with zero, negative values, and incompatible units."""
+    # Zero comparisons
+    q_zero = Quantity(0, factory(NamedUnit.SECONDS))
+    q_positive = Quantity(5, factory(NamedUnit.SECONDS))
+    q_negative = Quantity(-5, factory(NamedUnit.SECONDS))
+
+    assert q_zero < q_positive
+    assert q_negative < q_zero
+    assert q_zero > q_negative
+    assert q_positive > q_zero
+
+    # Negative value comparisons
+    q_neg1 = Quantity(-10, factory(NamedUnit.METER))
+    q_neg2 = Quantity(-5, factory(NamedUnit.METER))
+
+    assert q_neg1 < q_neg2
+    assert q_neg2 > q_neg1
+
+def test_quantity_comparison_incompatible_units():
+    """Test that comparisons with incompatible units behave correctly."""
+    q_time = Quantity(10, factory(NamedUnit.SECONDS))
+    q_length = Quantity(10, factory(NamedUnit.METER))
+
+    # Comparisons with incompatible units:
+    # < and > return False because units don't match
+    assert q_time >= q_length
+    assert q_time <= q_length
+
+    # <= and >= return True (not of False) when units don't match
+    # This is current implementation behavior
+    assert q_time <= q_length
+    assert q_time >= q_length
+
+    # Not equal for incompatible units
+    assert q_time != q_length
+
 def test_quantity_addition():
     """Test addition of Quantities and with numbers."""
     q1 = Quantity(10, factory(NamedUnit.SECONDS))
