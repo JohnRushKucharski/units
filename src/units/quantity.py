@@ -100,7 +100,7 @@ class Quantity:
             b = other.base_quantity
             return (a.value < b.value and a.unit == b.unit)
         return self.value < other
-    
+
     def __ge__(self, other: object) -> bool:
         '''
         Check if this quantity is greater than or equal to another quantity, or value. 
@@ -112,7 +112,7 @@ class Quantity:
         Returns: (bool) True if this quantity is greater than or equal to the other, False otherwise.
         '''
         return not self.__lt__(other) 
-    
+
     def __gt__(self, other: object) -> bool:
         '''
         Check if this quantity is greater than another quantity, or value. 
